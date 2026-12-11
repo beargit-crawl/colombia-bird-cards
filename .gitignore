@@ -1,0 +1,5 @@
+# keep personal files and working data out of the public repo
+documents/
+data/fetch_log.txt
+.claude/
+__pycache__/

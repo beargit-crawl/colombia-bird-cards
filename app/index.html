@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1512">
+<title>Andes Bird Cards</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" class="logo" aria-hidden="true"><path d="M3 15c3-1 5-4 9-4 2 0 3-2 5-3l4-1-3 3c0 5-4 9-10 9H5l3-2c-2 0-4-1-5-2z" fill="currentColor"/></svg>
+    <span>Andes Bird Cards</span>
+  </div>
+  <button class="icon-btn" id="btn-filter" aria-label="Filters">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+</header>
+
+<div class="scope" id="scope"></div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="study" class="active">Study</button>
+  <button role="tab" data-tab="browse">Browse</button>
+  <button role="tab" data-tab="trip">Trip</button>
+</nav>
+
+<main>
+  <!-- STUDY -->
+  <section id="tab-study" class="tab active">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="deckinfo" id="deckinfo"></div>
+    <div class="card-wrap" id="card-wrap">
+      <div class="card" id="card" tabindex="0">
+        <div class="face front" id="front"></div>
+        <div class="face back" id="back"></div>
+      </div>
+    </div>
+    <div class="actions" id="actions">
+      <button class="btn again" id="btn-again">Again</button>
+      <button class="btn reveal" id="btn-reveal">Show answer</button>
+      <button class="btn good" id="btn-good">Got it</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <h2>Deck complete</h2>
+      <p id="done-text"></p>
+      <button class="btn reveal" id="btn-restart">Study again</button>
+    </div>
+  </section>
+
+  <!-- BROWSE -->
+  <section id="tab-browse" class="tab">
+    <input type="search" id="search" placeholder="Search name or scientific name…" autocomplete="off">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- TRIP -->
+  <section id="tab-trip" class="tab">
+    <div id="trip"></div>
+    <div class="offline">
+      <h3>Offline photos</h3>
+      <p id="offline-text">Save every photo on this device for birding without signal.</p>
+      <button class="btn reveal" id="btn-offline">Download all photos</button>
+    </div>
+    <p class="credits" id="credits"></p>
+  </section>
+</main>
+
+<!-- FILTER SHEET -->
+<div class="sheet-bg" id="sheet-bg" hidden></div>
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <h2>Choose cards</h2>
+    <button class="icon-btn" id="btn-close" aria-label="Close">✕</button>
+  </div>
+
+  <label class="lbl">Group by</label>
+  <div class="seg" id="f-group">
+    <button data-v="day">Day</button><button data-v="stop">Location</button><button data-v="region">Region</button>
+  </div>
+  <div class="chips" id="f-value"></div>
+
+  <label class="lbl">How likely in January</label>
+  <div class="seg" id="f-like">
+    <button data-v="3">Likely</button><button data-v="2">+ Possible</button><button data-v="1">+ Scarce</button><button data-v="0">All</button>
+  </div>
+
+  <label class="lbl">Seen before</label>
+  <div class="seg" id="f-seen">
+    <button data-v="all">All</button><button data-v="new">Lifers only</button><button data-v="seen">Seen only</button>
+  </div>
+
+  <label class="lbl">Show only</label>
+  <div class="toggles">
+    <label><input type="checkbox" id="f-target"> Itinerary targets</label>
+    <label><input type="checkbox" id="f-endemic"> Endemics &amp; near-endemics</label>
+    <label><input type="checkbox" id="f-hide"> Hide mastered cards</label>
+  </div>
+
+  <label class="lbl">Order</label>
+  <div class="seg" id="f-sort">
+    <button data-v="tax">Taxonomic</button><button data-v="like">Most likely</button><button data-v="az">A–Z</button><button data-v="shuffle">Shuffle</button>
+  </div>
+
+  <label class="lbl">Card front</label>
+  <div class="seg" id="f-mode">
+    <button data-v="photo">Photo → name</button><button data-v="name">Name → photo</button>
+  </div>
+
+  <div class="sheet-foot">
+    <span id="f-count"></span>
+    <button class="btn reveal" id="btn-apply">Study these</button>
+  </div>
+  <button class="link" id="btn-reset">Reset learning progress</button>
+</aside>
+
+<div class="modal-bg" id="modal-bg" hidden></div>
+<div class="modal" id="modal" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
