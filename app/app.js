@@ -13,8 +13,9 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } },
   };
-  const DEFAULTS = { group: "day", value: "all", like: 2, seen: "all", target: false, endemic: false, hide: false, sort: "tax", mode: "photo" };
+  const DEFAULTS = { group: "day", value: "all", like: 2, seen: "all", target: false, endemic: false, hide: false, sort: "shuffle", mode: "photo" };
   let S = Object.assign({}, DEFAULTS, store.get("abc_settings", {}));
+  if (!S.v2) { S.sort = "shuffle"; S.v2 = true; store.set("abc_settings", S); } // flashcards default to random order
   let P = store.get("abc_progress", {}); // code -> box (0..3); 3 = mastered
   const saveS = () => store.set("abc_settings", S);
   const saveP = () => store.set("abc_progress", P);
@@ -54,8 +55,9 @@
       return true;
     });
   }
-  function sorted(list) {
+  function sorted(list, forBrowse = false) {
     const l = list.slice();
+    if (forBrowse && S.sort === "shuffle") return l.sort((a, b) => a.o - b.o);
     if (S.sort === "az") l.sort((a, b) => a.n.localeCompare(b.n));
     else if (S.sort === "like") l.sort((a, b) => scopeTier(b) - scopeTier(a) || a.o - b.o);
     else if (S.sort === "shuffle") for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; }
@@ -201,7 +203,7 @@
   // ---------- browse ----------
   function renderGrid() {
     const q = $("#search").value.trim().toLowerCase();
-    const list = q ? sorted(BIRDS.filter(b => b.n.toLowerCase().includes(q) || b.s.toLowerCase().includes(q))) : sorted(filtered());
+    const list = q ? sorted(BIRDS.filter(b => b.n.toLowerCase().includes(q) || b.s.toLowerCase().includes(q)), true) : sorted(filtered(), true);
     $("#grid").innerHTML = `<div class="legend" style="grid-column:1/-1">
         <span><i class="dot seen"></i>seen before</span><span><i class="dot lifer"></i>lifer</span>
         <span><i class="dot e"></i>endemic</span><span><i class="dot t"></i>itinerary target</span>
