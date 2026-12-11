@@ -37,6 +37,8 @@ Flashcard app for learning the birds you could see on the Icaro Birding tour.
 
 ## Getting it on GrapheneOS
 
+**Live app:** https://beargit-crawl.github.io/colombia-bird-cards/ (GitHub Pages, auto-updates on push)
+
 The app is a PWA (installable web app). It needs to be served over **https** to install and work offline:
 
 1. Host the `app/` folder on any static host, such as GitHub Pages, Netlify, or Cloudflare Pages.
