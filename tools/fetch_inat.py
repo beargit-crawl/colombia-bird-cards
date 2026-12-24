@@ -1,7 +1,7 @@
 """Look up each species on iNaturalist (sci name, photo, attribution) and download one image.
 
 Usage: python tools/fetch_inat.py
-Reads data/ebird_raw.txt, writes data/inat.json and app/img/<code>.jpg
+Reads data/ebird_raw.txt, writes data/inat.json and docs/img/<code>.jpg
 Resumable: skips species already in inat.json / images already downloaded.
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "ebird_raw.txt")
 OUT = os.path.join(ROOT, "data", "inat.json")
-IMG = os.path.join(ROOT, "app", "img")
+IMG = os.path.join(ROOT, "docs", "img")
 UA = {"User-Agent": "ColombiaBirdStudy/1.0 (personal flashcard app)"}
 os.makedirs(IMG, exist_ok=True)
 

@@ -13,7 +13,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } },
   };
-  const DEFAULTS = { group: "day", value: "all", like: 2, seen: "all", target: false, endemic: false, hide: false, sort: "shuffle", mode: "photo" };
+  const DEFAULTS = { group: "day", value: "all", like: 2, seen: "all", target: false, endemic: false, hide: false, ck: false, sort: "shuffle", mode: "photo" };
   let S = Object.assign({}, DEFAULTS, store.get("abc_settings", {}));
   if (!S.v2) { S.sort = "shuffle"; S.v2 = true; store.set("abc_settings", S); } // flashcards default to random order
   let P = store.get("abc_progress", {}); // code -> box (0..3); 3 = mastered
@@ -35,6 +35,8 @@
     let t = -1;
     for (const s of scopeStops(st)) if (b.st[s] !== undefined) t = Math.max(t, b.st[s]);
     if (st.group === "day" && st.value !== "all" && b.t.includes(+st.value)) t = Math.max(t, 1);
+    // on the tour checklist but no eBird January data at the hotspots: count as scarce for the whole trip
+    if (t < 0 && b.ck && !Object.keys(b.st).length && st.value === "all") t = 1;
     return t;
   }
   function isTarget(b, st = S) {
@@ -51,6 +53,7 @@
       if (st.seen === "seen" && !b.seen) return false;
       if (st.target && !isTarget(b, st)) return false;
       if (st.endemic && !b.e) return false;
+      if (st.ck && !b.ck) return false;
       if (st.hide && (P[b.c] || 0) >= 3) return false;
       return true;
     });
@@ -82,6 +85,8 @@
     if (b.e === "E") out.push(`<span class="tag e">Endemic</span>`);
     if (b.e === "NE") out.push(`<span class="tag e">Near-endemic</span>`);
     if (b.t.length) out.push(`<span class="tag t">Target · Day ${b.t.join(", ")}</span>`);
+    out.push(b.ck ? `<span class="tag ck">On tour checklist</span>` : `<span class="tag iucn">Not on tour checklist</span>`);
+    if (b.intro) out.push(`<span class="tag iucn">Introduced</span>`);
     if (["nt", "vu", "en", "cr"].includes(b.iucn)) out.push(`<span class="tag iucn">IUCN ${b.iucn.toUpperCase()}</span>`);
     const box = P[b.c] || 0;
     if (box >= 3) out.push(`<span class="tag iucn">Mastered</span>`);
@@ -91,6 +96,7 @@
     const inScope = new Set(scopeStops());
     const rows = Object.entries(b.st).map(([s, t]) => ({ s: +s, t }))
       .sort((a, c) => (inScope.has(c.s) - inScope.has(a.s)) || c.t - a.t || a.s - c.s);
+    if (!rows.length) return `<p class="credit" style="font-size:13px">On the tour checklist, but no January eBird records at the tour hotspots, so it's possible somewhere along the route, not tied to a day.</p>`;
     return `<ul class="where">${rows.map(r => `
       <li style="${inScope.has(r.s) ? "" : "opacity:.6"}">${bars(r.t)}
         <span class="loc">${esc(STOP[r.s].name)}</span>
@@ -113,7 +119,7 @@
     const list = filtered();
     const lifers = list.filter(b => !b.seen).length;
     const like = ["Rare too", "Scarce+", "Possible+", "Likely"][S.like];
-    const extra = [S.target && "targets", S.endemic && "endemics", S.seen === "new" && "lifers only", S.seen === "seen" && "seen only", S.hide && "hiding mastered"].filter(Boolean);
+    const extra = [S.ck && "tour checklist", S.target && "targets", S.endemic && "endemics", S.seen === "new" && "lifers only", S.seen === "seen" && "seen only", S.hide && "hiding mastered"].filter(Boolean);
     $("#scope").innerHTML = `<b>${esc(scopeLabel())}</b> · ${like}${extra.length ? " · " + extra.join(", ") : ""} · <b>${list.length}</b> birds (${lifers} lifers)`;
   }
 
@@ -228,7 +234,7 @@
   // ---------- trip ----------
   function renderTrip() {
     const rows = D.days.map(d => {
-      const st = Object.assign({}, S, { group: "day", value: String(d.day), seen: "all", target: false, endemic: false, hide: false });
+      const st = Object.assign({}, S, { group: "day", value: String(d.day), seen: "all", target: false, endemic: false, hide: false, ck: false });
       const list = filtered(st);
       const lifers = list.filter(b => !b.seen).length;
       return `<button class="daycard" data-day="${d.day}">
@@ -237,7 +243,7 @@
         <div class="stat"><b>${list.length}</b>${lifers} lifers</div></button>`;
     }).join("");
     const mastered = Object.values(P).filter(v => v >= 3).length;
-    $("#trip").innerHTML = `<p style="color:var(--muted);margin:4px 0 12px">Epic Andes &amp; Anaime · Jan 4–17, 2027 · ${BIRDS.length} species recorded at tour sites ·
+    $("#trip").innerHTML = `<p style="color:var(--muted);margin:4px 0 12px">Epic Andes &amp; Anaime · Jan 4–17, 2027 · ${BIRDS.length} species recorded at tour sites (${BIRDS.filter(b => b.ck).length} on the tour checklist) ·
       ${BIRDS.filter(b => !b.seen).length} would be lifers · ${mastered} mastered. Counts below follow your likelihood setting. Tap a day to study it.</p>` + rows;
     $("#credits").innerHTML = `Data: ${esc(D.source)}, built ${D.built}. Likelihood comes from eBird January frequency at each site.
       Photos: iNaturalist contributors (credited on each card). Seen-before status comes from your eBird life list.`;
@@ -274,7 +280,7 @@
   }
   function renderSheet() {
     seg("#f-group", "group"); seg("#f-like", "like"); seg("#f-seen", "seen"); seg("#f-sort", "sort"); seg("#f-mode", "mode");
-    $("#f-target").checked = draft.target; $("#f-endemic").checked = draft.endemic; $("#f-hide").checked = draft.hide;
+    $("#f-ck").checked = draft.ck; $("#f-target").checked = draft.target; $("#f-endemic").checked = draft.endemic; $("#f-hide").checked = draft.hide;
     let opts = [{ v: "all", l: "Whole trip" }];
     if (draft.group === "day") opts = opts.concat(D.days.map(d => ({ v: String(d.day), l: `Day ${d.day}`, s: d.title })));
     if (draft.group === "stop") opts = opts.concat(D.stops.map(s => ({ v: String(s.id), l: s.name })));
@@ -292,7 +298,7 @@
   }
   bindSeg("#f-group", "group"); bindSeg("#f-like", "like", true); bindSeg("#f-seen", "seen"); bindSeg("#f-sort", "sort"); bindSeg("#f-mode", "mode");
   bindSeg("#f-value", "value");
-  ["target", "endemic", "hide"].forEach(k => $("#f-" + k).addEventListener("change", e => { draft[k] = e.target.checked; renderSheet(); }));
+  ["ck", "target", "endemic", "hide"].forEach(k => $("#f-" + k).addEventListener("change", e => { draft[k] = e.target.checked; renderSheet(); }));
   $("#btn-filter").addEventListener("click", openSheet);
   $("#scope").addEventListener("click", openSheet);
   $("#btn-close").addEventListener("click", closeSheet);

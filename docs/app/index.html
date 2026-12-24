@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andes Bird Cards has moved</title>
+<script>
+// Old install location: unregister the old service worker and go to the new address.
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (r.scope.endsWith('/app/')) r.unregister(); }));
+location.replace('../');
+</script>
+<p style="font-family:system-ui;padding:20px">The app has moved: <a href="../">open Andes Bird Cards</a>, then install it again from there.</p>

@@ -1,0 +1,192 @@
+{
+"xspizaetusisi": {
+"name": "Black-and-chestnut Eagle",
+"sci": "Spizaetus isidori",
+"taxon_id": 73432,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/422440970/medium.jpg",
+"attr": "(c) Luciano Massa, some rights reserved (CC BY), uploaded by Luciano Massa",
+"license": "cc-by",
+"iucn": "en",
+"wiki": "http://en.wikipedia.org/wiki/Black-and-chestnut_eagle"
+},
+"xhypnelusrufi": {
+"name": "Russet-throated Puffbird",
+"sci": "Hypnelus ruficollis",
+"taxon_id": 1538,
+"photo": "https://static.inaturalist.org/photos/216620350/medium.jpg",
+"attr": "(c) Daniel Arango R., all rights reserved, uploaded by Daniel Arango R.",
+"license": null,
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Russet-throated_puffbird"
+},
+"xcapitohypole": {
+"name": "White-mantled Barbet",
+"sci": "Capito hypoleucus",
+"taxon_id": 116775,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/133380737/medium.jpg",
+"attr": "(c) David Monroy R, some rights reserved (CC BY-NC), uploaded by David Monroy R",
+"license": "cc-by-nc",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/White-mantled_barbet"
+},
+"xramphastosvi": {
+"name": "Channel-billed Toucan",
+"sci": "Ramphastos vitellinus",
+"taxon_id": 18803,
+"photo": "https://static.inaturalist.org/photos/210402416/medium.jpg",
+"attr": "(c) Luciano Bernardes, all rights reserved, uploaded by Luciano Bernardes",
+"license": null,
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Channel-billed_toucan"
+},
+"xmelanerpespu": {
+"name": "Beautiful Woodpecker",
+"sci": "Melanerpes pulcher",
+"taxon_id": 73021,
+"photo": "https://static.inaturalist.org/photos/397129653/medium.jpeg",
+"attr": "(c) Miguel Ángel Leon, all rights reserved, uploaded by Miguel Ángel Leon",
+"license": null,
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Beautiful_woodpecker"
+},
+"xfurnariuslon": {
+"name": "Caribbean Hornero",
+"sci": "Furnarius longirostris",
+"taxon_id": 1507413,
+"photo": "https://static.inaturalist.org/photos/133003452/medium.jpeg",
+"attr": "(c) Juan José López Negrete, all rights reserved, uploaded by Juan José López Negrete",
+"license": null,
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Caribbean_hornero"
+},
+"xcerthiaxisci": {
+"name": "Yellow-chinned Spinetail",
+"sci": "Certhiaxis cinnamomeus",
+"taxon_id": 11364,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/565788/medium.jpg",
+"attr": "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Yellow-chinned_spinetail"
+},
+"xmanacusmanac": {
+"name": "White-bearded Manakin",
+"sci": "Manacus manacus",
+"taxon_id": 14235,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/61719716/medium.jpg",
+"attr": "(c) Stephen Cresswell, some rights reserved (CC BY-NC-ND), uploaded by Stephen Cresswell",
+"license": "cc-by-nc-nd",
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/White-bearded_manakin"
+},
+"xpogonotriccu": {
+"name": "Antioquia Bristle-Tyrant",
+"sci": "Pogonotriccus lanyoni",
+"taxon_id": 1440095,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/95308875/medium.jpeg",
+"attr": "(c) Edwin Múnera Chavarría, some rights reserved (CC BY-NC), uploaded by Edwin Múnera Chavarría",
+"license": "cc-by-nc",
+"iucn": "vu",
+"wiki": "https://en.wikipedia.org/wiki/Antioquia_bristle_tyrant"
+},
+"xmitrephanesp": {
+"name": "Tufted Flycatcher",
+"sci": "Mitrephanes phaeocercus",
+"taxon_id": 16326,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/199875748/medium.jpeg",
+"attr": "(c) Pepe Santillan, some rights reserved (CC BY-NC), uploaded by Pepe Santillan",
+"license": "cc-by-nc",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Northern_tufted_flycatcher"
+},
+"xmegarynchusp": {
+"name": "Boat-billed Flycatcher",
+"sci": "Megarynchus pitangua",
+"taxon_id": 16737,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/33899382/medium.jpg",
+"attr": "(c) iturriagal, some rights reserved (CC BY-NC-ND), uploaded by iturriagal",
+"license": "cc-by-nc-nd",
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Boat-billed_flycatcher"
+},
+"xdonacobiusat": {
+"name": "Black-capped Donacobius",
+"sci": "Donacobius atricapilla",
+"taxon_id": 116877,
+"photo": "https://static.inaturalist.org/photos/191176874/medium.jpg",
+"attr": "(c) Luiz Fernando Matos, all rights reserved, uploaded by Luiz Fernando Matos",
+"license": null,
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Black-capped_donacobius"
+},
+"xcampylorhync": {
+"name": "Band-backed Wren",
+"sci": "Campylorhynchus zonatus",
+"taxon_id": 7478,
+"photo": "https://static.inaturalist.org/photos/356934427/medium.jpg",
+"attr": "(c) Luis Enrique Girón Mejía, all rights reserved, uploaded by Luis Enrique Girón Mejía",
+"license": null,
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Band-backed_wren"
+},
+"xeuphoniaconc": {
+"name": "Velvet-fronted Euphonia",
+"sci": "Euphonia concinna",
+"taxon_id": 9285,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/230626740/medium.jpeg",
+"attr": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
+"license": "cc-by",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Velvet-fronted_euphonia"
+},
+"xdriophloxgut": {
+"name": "Sooty Ant-Tanager",
+"sci": "Driophlox gutturalis",
+"taxon_id": 1586410,
+"photo": "https://static.inaturalist.org/photos/440221527/medium.jpg",
+"attr": "(c) Jairo Cadavid, all rights reserved, uploaded by Jairo Cadavid",
+"license": null,
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Sooty_ant_tanager"
+},
+"xdacnislineat": {
+"name": "Black-faced Dacnis",
+"sci": "Dacnis lineata",
+"taxon_id": 10512,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/60962727/medium.jpg",
+"attr": "(c) Allen Chartier, some rights reserved (CC BY-NC), uploaded by Allen Chartier",
+"license": "cc-by-nc",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Black-faced_dacnis"
+},
+"xhemithraupis": {
+"name": "Yellow-backed Tanager",
+"sci": "Hemithraupis flavicollis",
+"taxon_id": 10305,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/10124555/medium.jpg",
+"attr": "(c) Gabriel Camilo Jaramillo Giraldo, some rights reserved (CC BY-NC-SA), uploaded by Gabriel Camilo Jaramillo Giraldo",
+"license": "cc-by-nc-sa",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Yellow-backed_tanager"
+},
+"xsporophilacr": {
+"name": "Large-billed Seed-Finch",
+"sci": "Sporophila crassirostris",
+"taxon_id": 367685,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/68156366/medium.jpeg",
+"attr": "(c) anacortes, some rights reserved (CC BY-NC), uploaded by anacortes",
+"license": "cc-by-nc",
+"iucn": null,
+"wiki": "https://en.wikipedia.org/wiki/Large-billed_seed_finch"
+},
+"xsporophilasc": {
+"name": "Slate-colored Seedeater",
+"sci": "Sporophila schistacea",
+"taxon_id": 9496,
+"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/58790930/medium.jpg",
+"attr": "(c) Dan Riskin, some rights reserved (CC BY), uploaded by Dan Riskin",
+"license": "cc-by",
+"iucn": null,
+"wiki": "http://en.wikipedia.org/wiki/Slate-coloured_seedeater"
+}
+}

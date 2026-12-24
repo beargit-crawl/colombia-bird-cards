@@ -2,6 +2,7 @@
   "name": "Andes Bird Cards – Colombia Jan 2027",
   "short_name": "Bird Cards",
   "description": "Flashcards for the birds of the Epic Andes & Anaime tour, sortable by day, location and region.",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
